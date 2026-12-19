@@ -1,1 +1,185 @@
-# Disk-scheduling-simulator
+
+# Disk Scheduling Simulator
+
+## Project Overview
+
+The Disk Scheduling Simulator is a Python-based command-line application that demonstrates and compares different disk scheduling algorithms used by operating systems.
+
+The simulator accepts disk configuration details and a queue of pending requests, executes six disk scheduling algorithms, and displays the resulting service order and disk head movement.
+
+## Features
+
+- Interactive command-line interface.
+- Implementation of six disk scheduling algorithms.
+- Input validation for cylinder count, head position, request queue, and direction.
+- Calculation of total and average head movement.
+- Display of request service order and track movement sequence.
+- Automated unit testing using Python's built-in unittest framework.
+
+## Implemented Algorithms
+
+The simulator supports the following algorithms:
+
+1. **FCFS (First Come First Served):** Processes disk requests in the order they arrive.
+2. **SSTF (Shortest Seek Time First):** Selects the pending request closest to the current disk head position.
+3. **SCAN:** Moves the disk head in the selected direction, reverses direction, and serves remaining requests.
+4. **C-SCAN (Circular SCAN):** Moves in one direction and returns to the opposite edge before continuing.
+5. **LOOK:** Similar to SCAN, but reverses direction at the last pending request instead of travelling to the disk edge.
+6. **C-LOOK (Circular LOOK):** Similar to C-SCAN, but wraps between the last and first pending requests.
+
+## Technologies Used
+
+- Python 3
+- Visual Studio Code or any Python-compatible editor (optional)
+- Ubuntu Linux
+- Git and GitHub
+- Python unittest framework
+
+No external Python packages are required for the current command-line implementation.
+
+## Project Structure
+
+```text
+Disk-scheduling-simulator/
+│
+├── README.md
+│
+├── src/
+│   ├── algorithms.py
+│   ├── main.py
+│   ├── models.py
+│   └── validation.py
+│
+└── tests/
+    └── test_simulator.py
+```
+
+### File Description
+
+- `algorithms.py`: Contains the six disk scheduling algorithm implementations.
+- `main.py`: Provides the interactive command-line interface and displays simulation results.
+- `models.py`: Defines the simulation result structure and calculates disk head movement.
+- `validation.py`: Handles input validation.
+- `test_simulator.py`: Contains automated unit tests for the scheduling algorithms and input validation.
+
+## Requirements
+
+- Python 3.7 or newer
+- Ubuntu or another operating system with Python support
+- Git (for cloning the repository)
+
+## Installation and Setup on Ubuntu
+
+### Step 1: Install Python and Git
+
+Open the terminal and execute:
+
+```bash
+sudo apt update
+sudo apt install python3 git -y
+```
+
+### Step 2: Clone the Repository
+
+```bash
+git clone https://github.com/emanmajid/Disk-scheduling-simulator.git
+```
+
+### Step 3: Navigate to the Project Directory
+
+```bash
+cd Disk-scheduling-simulator
+```
+
+## Running the Simulator
+
+From the project root directory, execute:
+
+```bash
+python3 src/main.py
+```
+
+The application will ask the user to enter:
+
+1. Number of cylinders.
+2. Initial disk head position.
+3. Disk request queue (comma-separated).
+4. Initial direction (left or right).
+
+The simulator then executes all six algorithms and displays their results.
+
+### Example Input
+
+```text
+Number of cylinders: 200
+Initial head position: 50
+Request queue: 82, 170, 43, 140, 24, 16, 190
+Initial direction: right
+```
+
+The application displays the results for each algorithm, including:
+
+- Request service order.
+- Total head movement in cylinders.
+- Average movement per request.
+- Track movement sequence.
+
+## Calculations
+
+**Total Head Movement**
+
+Total head movement is calculated by adding the absolute differences between consecutive disk head positions in the movement sequence.
+
+**Average Head Movement**
+
+Average movement is calculated by dividing total head movement by the number of requests.
+
+If the request queue is empty, the average movement is reported as zero.
+
+**Movement Convention**
+
+The simulator displays the circular return in C-SCAN's track sequence but excludes that edge-to-edge return from its total movement calculation. C-LOOK counts its wraparound movement in the total.
+
+## Automated Testing
+
+The project includes automated unit tests written using Python's built-in `unittest` framework.
+
+The tests cover:
+
+- Empty request queues.
+- Single disk requests.
+- Duplicate requests.
+- Requests at the initial head position.
+- Boundary cylinder requests.
+- Invalid head positions and requests.
+- Directional algorithm request servicing.
+
+### Running the Tests
+
+From the project root directory, execute:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The command runs the test suite and displays the results of individual tests.
+
+A successful run displays:
+
+```text
+Ran 7 tests
+
+OK
+```
+
+## Project Objective
+
+The objective of this project is to demonstrate the working principles of different disk scheduling algorithms and understand how they affect disk head movement and request servicing.
+
+The simulator provides a practical way to observe and compare the behavior of these algorithms through an interactive command-line application.
+
+## Conclusion
+
+The Disk Scheduling Simulator demonstrates six disk scheduling algorithms through a Python-based application. It provides an interactive interface, input validation, movement calculations, and automated testing.
+
+The project helps illustrate how different scheduling strategies organize disk requests and influence overall head movement.
