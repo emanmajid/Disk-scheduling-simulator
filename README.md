@@ -116,6 +116,23 @@ Initial head position: 50
 Request queue: 82, 170, 43, 140, 24, 16, 190
 Initial direction: right
 ```
+### Example Output (Sample)
+
+```text
+Results
+FCFS
+  Service order: 82 -> 170 -> 43 -> 140 -> 24 -> 16 -> 190
+  Total head movement: 642 cylinders
+  Average movement per request: 91.71 cylinders
+  Track movement: 50 -> 82 -> 170 -> 43 -> 140 -> 24 -> 16 -> 190
+
+SSTF
+  Service order: 43 -> 24 -> 16 -> 82 -> 140 -> 170 -> 190
+  Total head movement: 208 cylinders
+  Average movement per request: 29.71 cylinders
+  Track movement: 50 -> 43 -> 24 -> 16 -> 82 -> 140 -> 170 -> 190
+```
+*(Followed by formatted results for SCAN, C-SCAN, LOOK, and C-LOOK.)*
 
 The application displays the results for each algorithm, including:
 
@@ -139,6 +156,17 @@ If the request queue is empty, the average movement is reported as zero.
 **Movement Convention**
 
 The simulator displays the circular return in C-SCAN's track sequence but excludes that edge-to-edge return from its total movement calculation. C-LOOK counts its wraparound movement in the total.
+
+## Input Validation & CLI Handling
+
+Implemented in `src/validation.py` and `src/main.py` to ensure reliable user interaction and prevent invalid inputs from affecting simulation metrics:
+
+- **Disk Size Validation:** Ensures the total number of cylinders is a positive integer greater than `0`.
+- **Head & Request Range Checks:** Confirms that the initial head position and every requested cylinder are valid integers within `0` to `cylinders - 1` (rejecting negative numbers, out-of-range cylinders, non-integers, and boolean values).
+- **Direction Normalization:** Trims extra whitespace and accepts `"left"` or `"right"` regardless of capitalization.
+- **Interactive Re-Prompting & Graceful Exit:** Re-prompts the user until valid input is provided, supports blank queues for empty-queue testing, and handles `Ctrl + C` / `EOFError` cleanly without displaying raw tracebacks.
+- **Result Formatting:** Presents each algorithm's service order, total cylinder movement, average seek distance (rounded to two decimal places), and complete track movement sequence.
+
 
 ## Automated Testing
 
