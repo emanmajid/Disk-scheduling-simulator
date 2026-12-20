@@ -1,0 +1,33 @@
+Disk Scheduling Simulator
+Number of cylinders (e.g., 200 means 0-199): Initial head position: Request queue (comma-separated, or blank for no requests): Initial direction (left/right): 
+Results
+FCFS
+  Service order: 82 -> 170 -> 43 -> 140 -> 24 -> 16 -> 190
+  Total head movement: 642 cylinders
+  Average movement per request: 91.71 cylinders
+  Track movement: 50 -> 82 -> 170 -> 43 -> 140 -> 24 -> 16 -> 190
+SSTF
+  Service order: 43 -> 24 -> 16 -> 82 -> 140 -> 170 -> 190
+  Total head movement: 208 cylinders
+  Average movement per request: 29.71 cylinders
+  Track movement: 50 -> 43 -> 24 -> 16 -> 82 -> 140 -> 170 -> 190
+SCAN
+  Service order: 82 -> 140 -> 170 -> 190 -> 43 -> 24 -> 16
+  Total head movement: 332 cylinders
+  Average movement per request: 47.43 cylinders
+  Track movement: 50 -> 82 -> 140 -> 170 -> 190 -> 199 -> 43 -> 24 -> 16
+C-SCAN
+  Service order: 82 -> 140 -> 170 -> 190 -> 16 -> 24 -> 43
+  Total head movement: 192 cylinders
+  Average movement per request: 27.43 cylinders
+  Track movement: 50 -> 82 -> 140 -> 170 -> 190 -> 199 -> 0 -> 16 -> 24 -> 43
+LOOK
+  Service order: 82 -> 140 -> 170 -> 190 -> 43 -> 24 -> 16
+  Total head movement: 314 cylinders
+  Average movement per request: 44.86 cylinders
+  Track movement: 50 -> 82 -> 140 -> 170 -> 190 -> 43 -> 24 -> 16
+C-LOOK
+  Service order: 82 -> 140 -> 170 -> 190 -> 16 -> 24 -> 43
+  Total head movement: 341 cylinders
+  Average movement per request: 48.71 cylinders
+  Track movement: 50 -> 82 -> 140 -> 170 -> 190 -> 16 -> 24 -> 43
