@@ -157,6 +157,20 @@ If the request queue is empty, the average movement is reported as zero.
 
 The simulator displays the circular return in C-SCAN's track sequence but excludes that edge-to-edge return from its total movement calculation. C-LOOK counts its wraparound movement in the total.
 
+## Data Model & Algorithm Mechanics
+
+Implemented in `src/models.py` and `src/algorithms.py` to standardize simulation outputs and model disk head behavior accurately:
+
+### Simulation Data Model (`src/models.py`)
+- **`SimulationResult` Dataclass:** Encapsulates the observable output of every algorithm (`algorithm`, `service_order`, `total_movement`, `average_movement`, and `track_sequence`) so all six algorithms share a uniform interface.
+- **Movement Calculation (`finish_simulation`):** Computes total head movement by summing `|path[i] - path[i - 1]|` across consecutive cylinder visits and safely defaults average seek distance to `0.0` when the queue is empty.
+
+### Algorithm Implementation Details (`src/algorithms.py`)
+- **Deterministic Tie-Breaking (SSTF):** Resolves equal-distance seek ties by selecting the request that appeared earliest in the input queue.
+- **Same-Cylinder Requests:** Requests located at the initial head position (`r == head`) are serviced immediately at the start of the sequence with zero head movement.
+- **Conditional Edge Sweeps (SCAN & C-SCAN):** Sweeps to the physical boundary (`0` or `cylinders - 1`) only when pending requests exist on the opposite side that require a reverse or circular jump.
+- **Circular Return vs. Wraparound (C-SCAN vs. C-LOOK):** C-SCAN includes the edge-to-edge jump in `track_sequence` for visibility while subtracting `cylinders - 1` from `total_movement`, whereas C-LOOK counts the direct jump between the outermost requests as physical movement.
+ 
 ## Input Validation & CLI Handling
 
 Implemented in `src/validation.py` and `src/main.py` to ensure reliable user interaction and prevent invalid inputs from affecting simulation metrics:
