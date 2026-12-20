@@ -108,6 +108,15 @@ From the project root directory, execute:
 ```bash
 python3 src/main.py
 ```
+### Optional `Makefile` Shortcuts
+
+If `make` is installed (`sudo apt install make -y`), you can also use:
+
+```bash
+make run     # Run the interactive simulator
+make sample  # Run using samples/sample_input.txt
+make test    # Run the automated unit test suite
+```
 
 The application will ask the user to enter:
 
