@@ -43,13 +43,23 @@ No external Python packages are required for the current command-line implementa
 Disk-scheduling-simulator/
 │
 ├── README.md
-│
+├── Makefile
 ├── src/
 │   ├── algorithms.py
 │   ├── main.py
 │   ├── models.py
 │   └── validation.py
-│
+|
+│── samples/
+|   ├── sample_input.txt
+|   └── sample_output.txt
+|
+|── docs/
+|   |── ProjectSlides.pptx
+|   |── Demo Video
+|   |── Individual Contribution Form
+|   └── OS_PROJECT_REPORT.pdf
+|
 └── tests/
     └── test_simulator.py
 ```
